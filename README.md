@@ -13,7 +13,7 @@ Collections and environments live as YAML in your git repo. Secrets stay in a lo
 | Platform | Typical installers (from each release) |
 | --- | --- |
 | **Windows** | `.msi` / `.exe` (NSIS) |
-| **macOS** | `.dmg` / `.app` (Apple Silicon + Intel when built) |
+| **macOS** | `.dmg` / `.app` — **Apple Silicon (ARM)** and **Intel** |
 | **Linux** | `.AppImage` / `.deb` (Ubuntu and most desktop distros) |
 
 > First release artifacts appear after the release workflow finishes (see [Releases](#releases)). Until then, build from source below.
@@ -50,13 +50,6 @@ Collections and environments live as YAML in your git repo. Secrets stay in a lo
 - Environment switcher with plain vars and vault-backed secrets
 - Interpolation: `{{base_url}}`, `{{@apiKey}}`, and env aliases like `vault:apiKey`
 - Save guard blocks writing raw vault values into YAML
-
-### Desktop UX
-- Custom title bar, light/dark theme, git branch indicator
-- Styled in-app dialogs (safe with the frameless window)
-
-### Not in v0.1
-Scripting/tests runner, GraphQL, gRPC, cloud sync.
 
 ---
 
@@ -115,7 +108,7 @@ Vault files live under the OS data directory (`…/loris/vaults/…`), not in gi
 Installers are built by GitHub Actions on:
 
 - **windows-latest** → Windows x64
-- **macos-latest** → Apple Silicon + Intel
+- **macos-latest** → macOS **Apple Silicon (ARM / aarch64)** and macOS **Intel (x86_64)** as separate artifacts
 - **ubuntu-22.04** → Linux x64 (AppImage + deb)
 
 ### Publish a new version

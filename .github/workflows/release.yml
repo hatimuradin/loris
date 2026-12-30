@@ -68,8 +68,11 @@ jobs:
             Download the installer for your OS from the assets below.
 
             - Windows: `.msi` / `.exe`
-            - macOS: `.dmg` (unsigned builds may need right-click → Open)
+            - macOS Apple Silicon (ARM): `.dmg` / `.app` (`aarch64-apple-darwin`)
+            - macOS Intel: `.dmg` / `.app` (`x86_64-apple-darwin`)
             - Linux: `.AppImage` / `.deb`
+
+            Unsigned macOS builds may need right-click → Open the first time.
           releaseDraft: true
           prerelease: false
           args: ${{ matrix.args }}
