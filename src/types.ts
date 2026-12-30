@@ -58,8 +58,8 @@ export type ProjectMeta = {
 export type ProjectSnapshot = {
   root: string;
   meta: ProjectMeta;
-  /** "bruno" OpenCollection YAML or legacy "loris" */
-  format: "bruno" | "loris" | string;
+  /** Collection format id from the loader (e.g. open collection YAML or legacy loris). */
+  format: string;
   environments: EnvironmentSummary[];
   collections: CollectionNode[];
 };

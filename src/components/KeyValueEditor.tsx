@@ -24,7 +24,7 @@ export function KeyValueEditor({
   keyPlaceholder = "Key",
   valuePlaceholder = "Value",
 }: Props) {
-  // Always show a blank row ready for typing (Postman/Bruno style).
+  // Always show a blank row ready for typing.
   const displayRows = [...compact(rows), EMPTY_ROW];
 
   function update(index: number, patch: Partial<KeyValue>) {

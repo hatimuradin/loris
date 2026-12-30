@@ -62,7 +62,7 @@ export function Welcome() {
   async function createCollection() {
     try {
       const selected = await pickFolder(
-        "Choose folder for new Bruno-compatible collection",
+        "Choose folder for new collection",
       );
       if (!selected) return;
       const name = selected.split(/[/\\]/).filter(Boolean).pop() || "api";
@@ -101,11 +101,11 @@ export function Welcome() {
                 <>
                   Open a{" "}
                   <code className="text-[var(--accent-text)]">workspace.yml</code>{" "}
-                  (multiple collections + shared envs) or a Bruno{" "}
+                  (multiple collections + shared envs) or a collection folder with{" "}
                   <code className="text-[var(--accent-text)]">
                     opencollection.yml
-                  </code>{" "}
-                  folder. Secrets stay in a local vault — never in the repo.
+                  </code>
+                  . Secrets stay in a local vault — never in the repo.
                 </>
               )}
           </p>

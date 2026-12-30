@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Bruno-inspired light (day) */
+/* Light (day) */
 :root,
 html.light {
   color-scheme: light;
@@ -57,7 +57,7 @@ html.light {
   --radius: 6px;
 }
 
-/* Bruno-inspired dark (night) */
+/* Dark (night) */
 html.dark {
   color-scheme: dark;
 
