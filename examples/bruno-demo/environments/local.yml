@@ -1,0 +1,10 @@
+name: local
+variables:
+  - name: base_url
+    value: https://httpbin.org
+    enabled: true
+    secret: false
+  - name: instance_id
+    value: demo-instance
+    enabled: true
+    secret: false

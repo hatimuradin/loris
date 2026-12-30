@@ -1,0 +1,202 @@
+@import "tailwindcss";
+
+/* Bruno-inspired light (day) */
+:root,
+html.light {
+  color-scheme: light;
+
+  --bg: #ffffff;
+  --bg-elevated: #f8f8f8;
+  --bg-panel: #f6f6f6;
+  --bg-surface: #f1f1f1;
+  --bg-hover: #eaeaea;
+  --bg-input: #ffffff;
+
+  --border: #e5e5e5;
+  --border-strong: #cccccc;
+  --border-subtle: #efefef;
+
+  --text: #343434;
+  --text-muted: #838383;
+  --text-dim: #9b9b9b;
+  --text-on-accent: #ffffff;
+
+  /* Mascot fur taupe / sand (from loris pixel palette) */
+  --accent: #8a7a68;
+  --accent-text: #6f6254;
+  --accent-strong: #988878;
+  --accent-dim: #a89888;
+  --accent-soft: rgba(152, 136, 120, 0.14);
+
+  --success: hsl(145, 50%, 36%);
+  --danger: hsl(8, 60%, 52%);
+  --warning: hsl(35, 85%, 42%);
+  --info: hsl(214, 55%, 45%);
+
+  --method-get: hsl(145, 50%, 36%);
+  --method-post: hsl(280, 45%, 48%);
+  --method-put: hsl(35, 85%, 42%);
+  --method-patch: hsl(280, 45%, 48%);
+  --method-delete: hsl(8, 60%, 52%);
+  --method-options: hsl(178, 50%, 36%);
+  --method-head: hsl(195, 55%, 42%);
+
+  --scrollbar: rgb(152, 151, 149);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.14), 0 0 0 1px rgba(0, 0, 0, 0.06);
+  --modal-backdrop: rgba(0, 0, 0, 0.4);
+  --active-row: rgba(0, 0, 0, 0.05);
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+  --font-size-xs: 0.6875rem;
+  --font-size-sm: 0.75rem;
+  --font-size-base: 0.8125rem;
+  --font-size-md: 0.875rem;
+  --font-size-lg: 1rem;
+  --radius: 6px;
+}
+
+/* Bruno-inspired dark (night) */
+html.dark {
+  color-scheme: dark;
+
+  --bg: hsl(0, 0%, 10%);
+  --bg-elevated: #222224;
+  --bg-panel: #1e1e1e;
+  --bg-surface: #26292b;
+  --bg-hover: #333333;
+  --bg-input: transparent;
+
+  --border: #333333;
+  --border-strong: #444444;
+  --border-subtle: #2a2a2a;
+
+  --text: hsl(0, 0%, 80%);
+  --text-muted: #aaa;
+  --text-dim: #999;
+  --text-on-accent: #1a1612;
+
+  /* Mascot cream / sand highlights */
+  --accent: #d8b898;
+  --accent-text: #e0d0b8;
+  --accent-strong: #e0d0b8;
+  --accent-dim: #c4a888;
+  --accent-soft: rgba(216, 184, 152, 0.14);
+
+  --success: hsl(140, 72%, 68%);
+  --danger: hsl(8, 70%, 52%);
+  --warning: hsl(24, 88%, 72%);
+  --info: hsl(210, 90%, 76%);
+
+  --method-get: hsl(140, 72%, 68%);
+  --method-post: hsl(202, 88%, 72%);
+  --method-put: hsl(24, 88%, 72%);
+  --method-patch: hsl(24, 88%, 72%);
+  --method-delete: hsl(8, 70%, 60%);
+  --method-options: hsl(170, 70%, 60%);
+  --method-head: hsl(190, 82%, 72%);
+
+  --scrollbar: rgb(52, 51, 49);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 2px 8px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(0, 0, 0, 0.4);
+  --modal-backdrop: rgba(0, 0, 0, 0.55);
+  --active-row: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: var(--font-size-base);
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background: var(--bg);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  font-weight: 500;
+}
+
+.btn-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+}
+
+.btn-secondary {
+  background: var(--bg-elevated);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--accent-dim);
+}
+
+.field {
+  background: var(--bg-input);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  outline: none;
+}
+
+.field:focus,
+.field:focus-within {
+  border-color: var(--accent);
+}

@@ -1,0 +1,11 @@
+name: Get IP
+method: GET
+url: "{{baseUrl}}/ip"
+headers:
+  - key: Accept
+    value: application/json
+    enabled: true
+query: []
+body:
+  type: none
+  content: ""

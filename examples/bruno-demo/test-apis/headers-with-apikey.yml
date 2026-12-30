@@ -1,0 +1,34 @@
+info:
+  name: Headers with apiKey
+  type: http
+  seq: 1
+  tags:
+    - vault
+    - example
+
+http:
+  method: GET
+  url: "{{base_url}}/headers"
+  headers:
+    - name: Accept
+      value: application/json
+    - name: apiKey
+      # Resolved from the local encrypted vault (OS app data). Never commit the real value.
+      value: "{{@apiKey}}"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: |
+  Demo of a vault secret in a header.
+
+  1. Open Vault from the status bar and unlock (or create) it.
+  2. Add a secret named `apiKey` with any test value.
+  3. Send this request — httpbin echoes headers so you can confirm the value was injected.
+
+  The ciphertext lives under the OS data directory (`…/loris/vaults/<hash>.vault`),
+  not in this git repo. Only the `{{@apiKey}}` reference is checked in.

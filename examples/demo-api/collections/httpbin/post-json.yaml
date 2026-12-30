@@ -1,0 +1,18 @@
+name: Post JSON
+method: POST
+url: "{{baseUrl}}/post"
+headers:
+  - key: Accept
+    value: application/json
+    enabled: true
+  - key: Content-Type
+    value: application/json
+    enabled: true
+query: []
+body:
+  type: json
+  content: |-
+    {
+      "message": "hello from loris",
+      "env": "local"
+    }

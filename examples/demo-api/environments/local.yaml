@@ -1,0 +1,6 @@
+name: local
+vars:
+  baseUrl: https://httpbin.org
+  # After creating a vault secret named "apiKey", switch to:
+  # apiKey:
+  #   $secret: apiKey
